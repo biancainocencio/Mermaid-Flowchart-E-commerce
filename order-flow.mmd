@@ -1,0 +1,43 @@
+%%{init: {'flowchart': {'htmlLabels': true}}}%%
+graph TD
+    A[Customer Places Order] --> N1{New Customer?}
+    N1 -->|Yes| N2[Klavyio CS Intro Email]
+    N2 --> B{Payment Successful?}
+    N1 -->|No| B
+    B -->|Yes| C[Order Confirmation Email]
+    C --> D[Order Being Processed Email]
+    D --> E{Order Edited?}
+    E -->|Yes| F[Order Edited Email]
+    E -->|No| G{Customer Cancels Order?}
+    G -->|Yes| H[Order Cancellation Confirmation Email]
+    H --> I[Refund Requested Email]
+    I --> J[Refund Confirmation Email]
+    J --> K[End Flow]
+    G -->|No| L[Order Fulfilled / Shipping Confirmation Email]
+    L --> L1[Returns &amp; Protective Layer Email<br/>1 Day Post-Fulfillment]
+    L1 --> M{Tracking Update?}
+    M -->|Yes| N[Shipping Update Email]
+    M -->|No| O{Fulfillment Delayed?}
+    O -->|Yes| P[Fulfillment Delay Email]
+    O -->|No| Q{Out for Delivery?}
+    Q -->|Yes| R[Out for Delivery Email]
+    R --> S{Delivery Missed?}
+    S -->|Yes| T[Delivery Missed Email]
+    T --> S1{Shipper Retries Delivery?}
+    S1 -->|Success| U[Delivered Email]
+    S1 -->|Failure| K
+    S -->|No| U
+    U --> U1[NPS Email<br/>7 Days Post-Delivery]
+    U1 --> V{Customer Initiates Return?}
+    V -->|Yes| W[Return Request Received Email]
+    W --> X{Return Approved?}
+    X -->|Yes| Y[Return Approved Email]
+    X -->|No| Z[Return Declined Email]
+    Y --> K
+    Z --> K
+    V -->|No| K
+    B -->|No| AA[Payment Error Email]
+    AA --> K
+    N --> Q
+    P --> Q
+    F --> G
